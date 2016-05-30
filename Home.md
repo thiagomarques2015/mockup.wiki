@@ -306,6 +306,11 @@ public class CommandFacade extends MockupCommandFacade {
 
 Classe para permitir enviar requisições http com o cabeçalho do tipo "application/json". Nele apenas objetos do tipo JSON são permitido enviar como parâmetros na requisição.
 
+_**Alguns métodos**_
+
+* **setContext** - Seta o contexto da aplicação 
+* **setCallbackJSON** - Seta o callback da requisição que rescreverá dois métodos **onSuccess** e **onFailure**
+
 Um exemplo de utilização da classe HtppClientJSON
 
 ``` java
@@ -339,7 +344,8 @@ int PORT = 3000;
 // Envia a requisição do tipo JSON
  HttpClientJSON.getInstance()
                         .setContext(this)
-                        .connect(url, json, new AsyncHttpClient(PORT, PORT), callback);
+                         .setCallbackJSON(callback)
+                        .connect(url, json, new AsyncHttpClient(PORT, PORT));
 ```
 
 ## 3. Atualizações ##
