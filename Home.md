@@ -52,18 +52,18 @@ O padrão de projeto Fábrica, é muito utilizado para centralizar a criação d
 
 [Exemplo de utilização do padrão Fábrica](http://www.tutorialspoint.com/design_pattern/factory_pattern.htm)
 
-No seu projeto, essa Classe **MyFactoryManager** precisa ser criada para permitir que sua aplicação interaja com os recursos da biblioteca. Deve ficar dessa maneira:
+No seu projeto, essa Classe **FactoryManager** precisa ser criada para permitir que sua aplicação interaja com os recursos da biblioteca. Deve ficar dessa maneira:
 
 ``` java
 
-public class MyFactoryManager extends FactoryManager{
+public class FactoryManager extends MockupFactoryManager{
     private static MyFactoryManager ourInstance = new MyFactoryManager();
 
-    public static MyFactoryManager getInstance() {
+    public static FactoryManager getInstance() {
         return ourInstance;
     }
 
-    private MyFactoryManager() {
+    private FactoryManager() {
     }
 }
 ```
@@ -211,7 +211,7 @@ Abaixo você irá ver um exemplo de como utilizar o recurso de abrir, processar 
 ``` java
 
 // Importando a fabrica de objetos do tipo Glide
-ObjectPool factory = MyFactoryManager.getInstance().getObjectPoolFactory().create(Constantes.Pool.GLIDE_IMAGE);
+ObjectPool factory = FactoryManager.getInstance().getObjectPoolFactory().create(Constantes.Pool.GLIDE_IMAGE);
 
 // View da imagem
 ImageView photo;
@@ -265,7 +265,7 @@ public abstract class MainCommand implements Command {
 
 ``` java
 
-MyFactoryManager factoryManager = MyFactoryManager.getInstance();
+FactoryManager factoryManager = FactoryManager.getInstance();
 factoryManager.main(new MainFactory(context, "commands", factoryManager));
 ```
 
