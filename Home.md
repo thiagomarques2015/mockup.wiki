@@ -3,7 +3,10 @@ Biblioteca para otimizar a construção de aplicativos em Android.
 
 ## Índice
 
-[1. Instalação](#1-instalacao) 
+1. [Instalação](#1-instala%C3%A7%C3%A3o) 
+1. [Funcionalidades](#2-funcionalidades)
+1. [Atualizações](#3-atualiza%C3%A7%C3%B5es)
+1. [Releases](#4-releases)
 
 ## 1. Instalação 
 
@@ -299,11 +302,51 @@ public class CommandFacade extends MockupCommandFacade {
 }
 ```
 
+### 2.9 Requisição HTTP do tipo JSON ###
+
+Classe para permitir enviar requisições http com o cabeçalho do tipo "application/json". Nele apenas objetos do tipo JSON são permitido enviar como parâmetros na requisição.
+
+Um exemplo de utilização da classe HtppClientJSON
+
+``` java
+
+// Callback da requisição depois de executada
+private HttpCallback.PostJSONListener callback = new HttpCallback.PostJSONListener() {
+        @Override
+        public void onSuccess(int i, String response, byte[] bytes) {
+            hideProgressDialog();
+            try {
+                JSONObject json = new JSONObject(response);
+                String code = json.getString("code");
+                
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+
+        }
+
+        @Override
+        public void onFailure(int i, String response, byte[] bytes, Throwable throwable) {
+
+        }
+ };
+
+// Configuracoes da requisição
+String url = "http://localhost";
+JSONObject json = new JSONObject();
+int PORT = 3000;
+
+// Envia a requisição do tipo JSON
+ HttpClientJSON.getInstance()
+                        .setContext(this)
+                        .connect(url, json, new AsyncHttpClient(PORT, PORT), callback);
+```
+
 ## 3. Atualizações ##
 
 ### Mockup 1.1 ###
 
-** 1.1.1 Criando o gerenciador de conexão**
+**1.1.1 Criando o gerenciador de conexão**
 
 Para criar um gerenciador de conexão basta criar uma classe que herde de **Request<T>** passando por parâmetro a classe de contexto. Então você sobrescreverá o método **config** que recebe por parâmetro uma operação desejada. Essa classe possui alguns métodos como:
 
