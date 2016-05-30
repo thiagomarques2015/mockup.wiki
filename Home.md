@@ -274,14 +274,14 @@ factoryManager.main(new MainFactory(context, "commands", factoryManager));
 
 ``` java
 
-public class MyCommandFacade extends CommandFacade {
+public class CommandFacade extends MockupCommandFacade {
     private static MyCommandFacade ourInstance = new MyCommandFacade();
 
-    public static MyCommandFacade getInstance() {
+    public static CommandFacade getInstance() {
         return ourInstance;
     }
 
-    private MyCommandFacade() {
+    private CommandFacade() {
 
     }
 
